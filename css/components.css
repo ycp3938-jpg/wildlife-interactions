@@ -60,7 +60,7 @@
 .cta--primary:hover,
 .cta--primary-outline:hover {
   background: var(--semantic-primary-hover);
-  border-color: transparent;
+  border-color: var(--semantic-primary-outlined); /* keeps the blue button visible on the navy */
   color: var(--semantic-primary-on-hover);
 }
 

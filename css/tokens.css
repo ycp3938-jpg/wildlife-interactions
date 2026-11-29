@@ -10,7 +10,7 @@
   --surface-primary-high: #0a3977;
   --surface-primary-on-primary: #f9fdff;
   --surface-primary-on-primary-80: rgba(249, 253, 255, 0.8);
-  --surface-primary-highlight-blue: #7fe3ee;
+  --surface-primary-highlight-blue: #a8ecff;
   --surface-primary-highlight-orange: #ff9f5a;
   --surface-primary-highlight-orange-dark: #c24000;
 
@@ -29,9 +29,9 @@
   --semantic-primary-default: #f9fdff;
   --semantic-primary-on-default: #04162f;
   --semantic-primary-outlined: #f9fdff;
-  --semantic-primary-hover: #7fe3ee;
-  --semantic-primary-on-hover: #04162f;
-  --semantic-primary-active: #7fe3ee;
+  --semantic-primary-hover: #044bab;
+  --semantic-primary-on-hover: #f9fdff;
+  --semantic-primary-active: #a8ecff;
 
   --semantic-secondary-default: #044bab;
   --semantic-secondary-on-default: #f9fdff;
