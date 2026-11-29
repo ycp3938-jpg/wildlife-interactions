@@ -75,7 +75,7 @@
 .cta--secondary:hover,
 .cta--secondary-outline:hover {
   background: var(--semantic-secondary-hover);
-  border-color: transparent;
+  border-color: var(--semantic-secondary-outlined); /* the pale button stays visible on the pale page */
   color: var(--semantic-secondary-on-hover);
 }
 
