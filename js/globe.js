@@ -42,7 +42,6 @@
   const wrap = document.createElement('div');
   wrap.className = 'hero__globe';
   wrap.innerHTML = `
-    <div class="globe__sea" aria-hidden="true"></div>
     <canvas class="globe__canvas" tabindex="0" aria-label="${esc(T('globeLabel', 'Carte 3D interactive : glisser pour faire tourner le globe, flèches du clavier pour le faire pivoter'))}"></canvas>
     <div class="globe__markers"></div>
     <div class="globe__chooser" hidden></div>
@@ -100,11 +99,6 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const [cx, cy] = projection.translate();
-    // soft shadow of the globe on the sea
-    const sx = cx + R * 0.05; const sy = cy + R * 0.1;
-    const sg = ctx.createRadialGradient(sx, sy, R * 0.85, sx, sy, R * 1.25);
-    sg.addColorStop(0, 'rgba(2,14,34,0.6)'); sg.addColorStop(1, 'rgba(2,14,34,0)');
-    ctx.fillStyle = sg; ctx.fillRect(sx - R * 1.3, sy - R * 1.3, R * 2.6, R * 2.6);
     // sphere (Figma: light grey globe)
     ctx.beginPath(); path(sphere); ctx.fillStyle = '#8fd3f4'; ctx.fill();
     ctx.beginPath(); path(graticule); ctx.strokeStyle = 'rgba(4, 33, 74, 0.05)'; ctx.lineWidth = 0.6; ctx.stroke();
