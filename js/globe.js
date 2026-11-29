@@ -42,7 +42,7 @@
   const wrap = document.createElement('div');
   wrap.className = 'hero__globe';
   wrap.innerHTML = `
-    <div class="globe__sea" aria-hidden="true"></div>
+    <canvas class="globe__water" aria-hidden="true"></canvas>
     <canvas class="globe__canvas" tabindex="0" aria-label="${esc(T('globeLabel', 'Carte 3D interactive : glisser pour faire tourner le globe, flèches du clavier pour le faire pivoter'))}"></canvas>
     <div class="globe__markers"></div>
     <div class="globe__chooser" hidden></div>
@@ -92,6 +92,7 @@
     const top = 120; const bottom = 96;
     R = Math.max(80, Math.min(W * 0.36, (H - top - bottom) / 2));
     projection.scale(R).translate([W / 2, top + (H - top - bottom) / 2]);
+    water?.resize();
     draw();
   };
 
@@ -101,11 +102,6 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const [cx, cy] = projection.translate();
-    // soft shadow of the globe on the sea
-    const sx = cx + R * 0.05; const sy = cy + R * 0.1;
-    const sg = ctx.createRadialGradient(sx, sy, R * 0.85, sx, sy, R * 1.25);
-    sg.addColorStop(0, 'rgba(2,14,34,0.6)'); sg.addColorStop(1, 'rgba(2,14,34,0)');
-    ctx.fillStyle = sg; ctx.fillRect(sx - R * 1.3, sy - R * 1.3, R * 2.6, R * 2.6);
     // sphere (Figma: light grey globe)
     ctx.beginPath(); path(sphere); ctx.fillStyle = '#8fd3f4'; ctx.fill();
     ctx.beginPath(); path(graticule); ctx.strokeStyle = 'rgba(4, 33, 74, 0.05)'; ctx.lineWidth = 0.6; ctx.stroke();
@@ -133,6 +129,84 @@
     if (openMarker) placeChooser(openMarker);
   };
 
+  /* ---------- water behind the globe: sea seen from above, glints drifting slowly (WebGL) ----------
+     Without WebGL the plain navy background stays; with prefers-reduced-motion it is a still image.
+     Glints fade out under the menu and the switch so their text stays readable. */
+  const water = (() => {
+    const cv = wrap.querySelector('.globe__water');
+    const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
+    if (!gl) { cv.remove(); return null; }
+    const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const FS = `
+precision highp float;
+uniform vec2 size; uniform float ratio, t; uniform vec3 globe; uniform vec2 pad;
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
+}
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
+void main(){
+  vec2 px = vec2(gl_FragCoord.x, size.y * ratio - gl_FragCoord.y) / ratio;   // CSS pixels, y down
+  vec2 q = mat2(.87, .5, -.5, .87) * px;                                     // swell runs diagonally
+  q += 10. * (vec2(fbm(q * .012 + t * .05), fbm(q * .012 - t * .04 + 9.)) - .5);
+  float swell = fbm(q * vec2(.0045, .0022) + t * vec2(.02, .012));
+  float patches = smoothstep(.40, .70, fbm(q * vec2(.011, .0042) + vec2(t * .022, -t * .01) + 4.));
+  // crests: two fine wave trains crossing each other
+  float a = noise(q * vec2(.20, .09) + vec2(t * .30, t * .12));
+  float b = noise(q * vec2(.26, .12) + vec2(-t * .22, t * .17) + 31.);
+  float c = noise(q * vec2(.62, .40) + vec2(t * .35, -t * .28) + 70.);
+  float crest = a * .42 + b * .34 + c * .24;
+  float glint = smoothstep(.74 - patches * .12, .86 - patches * .12, crest) * (.1 + patches);
+  vec3 col = mix(vec3(.010, .075, .170), vec3(.030, .205, .43), swell);
+  // keep the menu (top) and the switch (bottom right) calm
+  vec2 s = px - pad;
+  vec2 box = size - 2. * pad;
+  float calm = smoothstep(70., 170., s.y) * smoothstep(60., 220., length((s - vec2(box.x - 120., box.y - 80.)) * vec2(.75, 1.2)));
+  calm = mix(.04, 1., calm);
+  col += vec3(.02, .07, .13) * (crest - .5) * (.5 + patches) * calm;                // body of the waves
+  col += vec3(.78, .95, 1.05) * glint * calm;
+  // soft shadow of the globe on the water
+  float d = length(px - globe.xy - vec2(globe.z * .06, globe.z * .12)) / globe.z;
+  col *= mix(.55, 1., smoothstep(.85, 1.3, d));
+  gl_FragColor = vec4(col, 1.);
+}`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('water', gl.getProgramInfoLog(prog)); cv.remove(); return null; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a');
+    gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+    const u = (n) => gl.getUniformLocation(prog, n);
+    const U = { size: u('size'), ratio: u('ratio'), t: u('t'), globe: u('globe'), pad: u('pad') };
+    let lastT = -1e9;
+    cv.addEventListener('webglcontextlost', () => { cv.style.display = 'none'; });
+    return {
+      // PAD: a little larger than the hero, so its edges never show during the scale-in
+      resize() {
+        const px = Math.round(W * 0.05); const py = Math.round(H * 0.05);
+        const w = W + 2 * px; const h = H + 2 * py;
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.25) * Math.min(1, 1600 / w); // enough detail, light on the GPU
+        cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio);
+        Object.assign(cv.style, { left: `${-px}px`, top: `${-py}px`, width: `${w}px`, height: `${h}px` });
+        gl.viewport(0, 0, cv.width, cv.height);
+        const [cx, cy] = projection.translate();
+        gl.uniform2f(U.size, w, h); gl.uniform1f(U.ratio, ratio); gl.uniform2f(U.pad, px, py); gl.uniform3f(U.globe, cx + px, cy + py, R);
+        lastT = -1e9;
+        this.draw(performance.now());
+      },
+      draw(now) {
+        if (now - lastT < 32) return; // ~30 images per second is plenty for slow water
+        lastT = now;
+        gl.uniform1f(U.t, 40 + (reduce ? 0 : (now / 1000) * 0.55));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+    };
+  })();
+
   /* ---------- interaction: drag with inertia, idle drift, keys ---------- */
   let dragging = false; let last = null; let vel = [0, 0]; let idleSince = performance.now(); let raf = 0;
   const shown = () => hero.dataset.view === 'map' && hero.dataset.state === 'list';
@@ -149,6 +223,7 @@
       rot[0] += 0.06; moving = true;                        // slow drift when nobody touches it
     }
     if (moving || dragging) draw();
+    if (!reduce && !document.documentElement.classList.contains('has-detail-open')) water?.draw(t);
     raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
