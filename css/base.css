@@ -10,7 +10,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  font-family: var(--font-family-primary);
+  font-family: var(--font-family-secondary);
   font-weight: var(--font-weight-regular);
   line-height: normal;
   color: var(--surface-secondary-on-secondary);
@@ -35,6 +35,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
+
+/* ---- Titles and key figures keep Sansation ---- */
+.hero__title, .rail-info__name, .page-hero__title, .detail__title, .detail__h4, .detail__h5,
+.contact__title, .expo__title, .partners-band__title, .site-footer__claim,
+.data__value, .stat__value,
+.t-heading-h2-bold, .t-heading-h4-bold, .t-heading-h5-bold { font-family: var(--font-family-primary); }
 
 /* ---- Text styles (Figma: heading/*, body/*, label/*) ---- */
 .t-heading-h2-bold { font-size: var(--font-heading-h2); font-weight: var(--font-weight-bold); }

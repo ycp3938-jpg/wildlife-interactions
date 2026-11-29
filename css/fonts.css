@@ -13,3 +13,12 @@
   font-display: swap;
   src: url("../assets/fonts/sansation-latin-700-normal.woff2") format("woff2");
 }
+
+/* Figtree (SIL Open Font License) — self-hosted, latin subset, variable 300–900 */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+}
