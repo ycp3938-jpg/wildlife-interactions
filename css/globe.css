@@ -1,6 +1,6 @@
 /* ==========================================================================
    3D map view (js/globe.js) — Figma reference 6002:2113
-   Light globe with thin borders, flag markers (count + stem + label) in orange,
+   Light globe with thin borders, flag markers (stem + label) in orange,
    and a Spyker-like « Liste ⟷ Carte 3D » switch at the bottom of the hero.
    ========================================================================== */
 
@@ -26,8 +26,7 @@
   scale: 1;
   transition: opacity 900ms ease 120ms, scale 1300ms var(--ease-out-expo) 120ms, visibility 0s;
 }
-/* map view: plain background, no photo */
-/* map view: plain dark background (no photo) */
+/* map view: plain navy, no photo */
 .hero__bgs { transition: opacity 600ms ease; }
 .hero[data-view="map"][data-state="list"] .hero__bgs { opacity: 0; }
 .globe__canvas {
@@ -37,11 +36,11 @@
   touch-action: none;
   outline: none;
 }
-.globe__canvas:focus-visible { outline: 2px solid var(--surface-primary-highlight-blue); outline-offset: -6px; }
+.globe__canvas:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -6px; }
 .hero__globe.is-dragging .globe__canvas { cursor: grabbing; }
 .globe__markers { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 
-/* ---- flag: [count | name] on a stem, dot on the place ---- */
+/* ---- flag: [name] on a stem, dot on the place ---- */
 .globe-flag {
   position: absolute;
   top: 0;
@@ -65,20 +64,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px 4px 0;
+  padding: 4px 8px;
   background: var(--surface-secondary-high);
-  box-shadow: 0 4px 16px rgba(4, 20, 24, 0.18);
+  box-shadow: 0 4px 16px rgba(4, 33, 74, 0.18);
   font-size: 13px;
   line-height: 1.2;
   white-space: nowrap;
   transition: background-color var(--transition-fast), color var(--transition-fast), translate 500ms var(--ease-out-expo);
-}
-.globe-flag__count {
-  padding: 0 6px 0 8px;
-  border-right: 2px solid var(--surface-primary-highlight-orange-dark);
-  color: var(--surface-primary-highlight-orange-dark);
-  font-weight: var(--font-weight-bold);
-  font-variant-numeric: tabular-nums;
 }
 .globe-flag__stem {
   width: 2px;
@@ -94,13 +86,13 @@
   height: 8px;
   border-radius: 50%;
   background: var(--surface-primary-highlight-orange);
-  box-shadow: 0 0 0 4px rgba(244, 184, 157, 0.35);
+  box-shadow: 0 0 0 4px rgba(255, 159, 90, 0.35);
   animation: globe-pulse 2.4s ease-out infinite;
 }
 @keyframes globe-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(244, 184, 157, 0.6); }
-  70% { box-shadow: 0 0 0 10px rgba(244, 184, 157, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(244, 184, 157, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 159, 90, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 159, 90, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 159, 90, 0); }
 }
 .globe-flag:hover .globe-flag__label,
 .globe-flag:focus-visible .globe-flag__label,
@@ -122,7 +114,7 @@
   min-width: 220px;
   padding: 8px;
   background: var(--surface-secondary-high);
-  box-shadow: 0 16px 48px rgba(4, 20, 24, 0.3);
+  box-shadow: 0 16px 48px rgba(4, 33, 74, 0.3);
   color: var(--surface-secondary-on-secondary);
   animation: chooser-in 400ms var(--ease-out-expo);
 }
@@ -155,7 +147,7 @@
   translate: -50% 0;
   padding: 4px 12px;
   border-radius: var(--radius-round);
-  background: rgba(4, 20, 24, 0.45);
+  background: rgba(4, 33, 74, 0.8);
   font-size: 12px;
   color: var(--surface-primary-on-primary);
   white-space: nowrap;
@@ -164,7 +156,7 @@
 }
 .hero__globe.was-dragged .globe__hint { opacity: 0; }
 
-/* ---- the switch (spykercars.com: « Spyker Heritage |▯| Racing History ») ---- */
+/* ---- the switch: « ● Liste   Carte 3D » ---- */
 .view-toggle {
   position: absolute;
   left: 50%;
@@ -176,7 +168,7 @@
   translate: -50% 0;
   padding: 8px 18px;
   border-radius: var(--radius-round);
-  background: rgba(4, 20, 24, 0.55);
+  background: rgba(4, 33, 74, 0.28);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--surface-primary-on-primary);
@@ -185,37 +177,35 @@
 .hero:not([data-state="list"]) .view-toggle { opacity: 0; visibility: hidden; }
 .hero[data-state="list"] .view-toggle { transition: opacity 600ms ease 200ms, visibility 0s, background-color 500ms ease, color 500ms ease; }
 .view-toggle__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 4px 0;
   white-space: nowrap;
   font-size: var(--font-body-xs);
-  color: var(--surface-primary-on-primary-80);
-  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
-  transition: color var(--transition-fast), background-size 500ms var(--ease-out-expo);
-}
-.view-toggle__label:hover { color: var(--surface-primary-on-primary); }
-.view-toggle__label[aria-pressed="true"] {
   color: var(--surface-primary-on-primary);
-  background-position: left bottom;
-  background-size: 100% 1px;
+  filter: drop-shadow(0 0 6px rgba(4, 33, 74, 0.45)); /* (text-shadow is used by the letter roll) */
+  transition: color var(--transition-fast);
 }
-.view-toggle__switch {
-  position: relative;
-  width: 34px;
-  height: 20px;
-  border-inline: 1px solid currentColor;  /* the two thin bars */
+/* the current view: orange, with a small orange dot */
+.view-toggle__label[aria-pressed="true"] { color: var(--surface-primary-highlight-orange); }
+.view-toggle__label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-primary-highlight-orange);
+  scale: 0;
+  transition: scale 400ms var(--ease-out-expo);
 }
-.view-toggle__knob {
-  position: absolute;
-  top: 2px;
-  left: 4px;
-  width: 11px;
-  height: 16px;
-  border: 1px solid currentColor;
-  transition: translate 600ms var(--ease-out-expo);
+.view-toggle__label[aria-pressed="true"]::before { scale: 1; }
+/* hover: same as the menu — letters roll (css/motion.css) and the underline grows */
+.view-toggle__label .roll {
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 500ms var(--ease-out-expo);
 }
-.view-toggle[data-view="map"] .view-toggle__knob { translate: 13px 0; }
-.view-toggle__switch:focus-visible,
-.view-toggle__label:focus-visible { outline: 2px solid var(--surface-primary-highlight-blue); outline-offset: 4px; }
+.view-toggle__label:is(:hover, :focus-visible) .roll { background-position: left bottom; background-size: 100% 1px; }
+.view-toggle__label:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 
 /* mobile: list only (no 3D map) */
 @media (max-width: 760px) {

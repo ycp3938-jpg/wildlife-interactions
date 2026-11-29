@@ -57,11 +57,21 @@
   border-color: var(--semantic-primary-outlined);
   color: var(--semantic-primary-outlined);
 }
-.cta--primary:hover,
 .cta--primary-outline:hover {
+  background: var(--semantic-primary-default);
+  color: var(--semantic-primary-on-default);
+}
+.cta--primary:hover {
   background: var(--semantic-primary-hover);
-  border-color: transparent;
+  border-color: var(--semantic-primary-outlined);
   color: var(--semantic-primary-on-hover);
+}
+
+/* the CTA at the end of the menu (on photos / dark): light blue on hover */
+.site-nav .cta--primary {
+  --semantic-primary-hover: var(--surface-primary-highlight-blue);
+  --semantic-primary-on-hover: var(--semantic-primary-on-default);
+  --semantic-primary-outlined: transparent;
 }
 
 .cta--secondary {
@@ -72,11 +82,16 @@
   border-color: var(--semantic-secondary-outlined);
   color: var(--semantic-secondary-outlined);
 }
-.cta--secondary:hover,
+/* hover swaps the two: filled → outline, outline → filled */
+.cta--secondary:hover {
+  background: transparent;
+  border-color: var(--semantic-secondary-outlined);
+  color: var(--semantic-secondary-outlined);
+}
 .cta--secondary-outline:hover {
-  background: var(--semantic-secondary-hover);
+  background: var(--semantic-secondary-default);
   border-color: transparent;
-  color: var(--semantic-secondary-on-hover);
+  color: var(--semantic-secondary-on-default);
 }
 
 /* --------------------------------------------------------------------------
@@ -140,6 +155,11 @@
   gap: var(--gap-md);
 }
 .partners img { flex: none; height: auto; }
+/* Home: single-colour logos (transparent background) tinted with --surface-primary-highlight-orange
+   (#ff9f5a). Done here rather than in the files so images uploaded in WordPress follow too. */
+.hero__partners img {
+  filter: brightness(0) saturate(100%) invert(63%) sepia(57%) saturate(1929%) hue-rotate(327deg) brightness(123%) contrast(105%);
+}
 
 /* --------------------------------------------------------------------------
    menu  (Figma: Main › menu) — site header over the hero
@@ -452,3 +472,8 @@
   .faq { gap: var(--gap-xs); }
   .faq__question { font-size: var(--font-body-sm); }
 }
+
+/* Home: the menu slides up out of view while scrolling down, back on the way up (js/main.js) */
+.site-header { transition: transform 500ms var(--ease-out-expo), opacity 400ms ease; }
+.site-header.is-away { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: opacity 200ms ease; } .site-header.is-away { transform: none; } }

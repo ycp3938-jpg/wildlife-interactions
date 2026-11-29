@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.35; /* Figma 20 % — lighter, same as the Home intro */
+  opacity: 0.35; /* Talents / Exposition hero photos: dimmed, like the Home hero */
 }
 .page-hero__content {
   display: flex;
@@ -80,7 +80,7 @@
   transition: opacity var(--smart-animate);
 }
 .talent-cat__label {
-  font-size: var(--font-heading-h6);
+  font-size: max(19px, var(--font-heading-h6)); /* ≥ 19px bold = « large text » (contrast 3:1) */
   font-weight: var(--font-weight-bold);
   color: var(--surface-primary-highlight-orange);
   transition: opacity var(--smart-animate);
@@ -281,8 +281,9 @@
   color: var(--semantic-secondary-on-default);
 }
 .h-stage__header .cta.is-light:hover {
-  background: var(--semantic-primary-hover);
-  color: var(--semantic-primary-on-hover);
+  background: transparent;
+  border-color: var(--semantic-secondary-outlined);
+  color: var(--semantic-secondary-outlined);
 }
 .h-stage__header .site-header__toggle.is-light { color: var(--surface-secondary-on-secondary); }
 /* open mobile menu is dark: keep its items in the default (light-on-dark) style */
@@ -352,3 +353,28 @@
     transition: opacity 500ms ease 150ms, visibility 0s;
   }
 }
+
+/* ---------- the other people: same row, same size, sliding in from the right ----------
+   (≥ 761 px) The hero no longer slides away: background and title stay, and the row
+   of cards moves left as the visitor scrolls (js/pages.js). The light list panel is
+   only used on small screens. */
+.talent-cats__more { display: none; }
+@media (min-width: 761px) {
+  .h-stage__track > .profiles { display: none; }
+  .h-stage .talent-cats { will-change: transform; }
+  .h-stage.is-cards .talent-cats__more {
+    display: flex;
+    flex: 0 0 var(--card-w, 320px);
+    width: var(--card-w, 320px);
+    height: var(--card-h, 393.5px);
+    aspect-ratio: auto;
+    animation: talent-more-in 500ms ease 150ms both;
+  }
+}
+@keyframes talent-more-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .h-stage.is-cards .talent-cats__more { animation: none; }
+}
+
+/* narrow screens: the labels sit over the palest part of the photo (contrast ≥ 3:1) */
+@media (max-width: 900px) { .page-hero__bg { opacity: 0.28; } }
