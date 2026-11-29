@@ -281,9 +281,9 @@
   color: var(--semantic-secondary-on-default);
 }
 .h-stage__header .cta.is-light:hover {
-  background: var(--semantic-secondary-hover);
+  background: transparent;
   border-color: var(--semantic-secondary-outlined);
-  color: var(--semantic-secondary-on-hover);
+  color: var(--semantic-secondary-outlined);
 }
 .h-stage__header .site-header__toggle.is-light { color: var(--surface-secondary-on-secondary); }
 /* open mobile menu is dark: keep its items in the default (light-on-dark) style */

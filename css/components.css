@@ -72,11 +72,16 @@
   border-color: var(--semantic-secondary-outlined);
   color: var(--semantic-secondary-outlined);
 }
-.cta--secondary:hover,
+/* hover swaps the two: filled → outline, outline → filled */
+.cta--secondary:hover {
+  background: transparent;
+  border-color: var(--semantic-secondary-outlined);
+  color: var(--semantic-secondary-outlined);
+}
 .cta--secondary-outline:hover {
-  background: var(--semantic-secondary-hover);
-  border-color: var(--semantic-secondary-outlined); /* the pale button stays visible on the pale page */
-  color: var(--semantic-secondary-on-hover);
+  background: var(--semantic-secondary-default);
+  border-color: transparent;
+  color: var(--semantic-secondary-on-default);
 }
 
 /* --------------------------------------------------------------------------
