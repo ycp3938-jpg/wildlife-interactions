@@ -67,14 +67,11 @@
   color: var(--semantic-primary-on-hover);
 }
 
-/* the CTA at the end of the menu (also in the detail panel): orange instead of black / white */
-.site-nav .cta,
-.detail__menu .cta {
-  --semantic-primary-hover: var(--surface-primary-highlight-orange);
-  --semantic-primary-on-hover: var(--surface-secondary-on-secondary);
-  --semantic-primary-outlined: var(--surface-primary-highlight-orange);
-  --semantic-secondary-default: var(--surface-primary-highlight-orange-dark);
-  --semantic-secondary-outlined: var(--surface-primary-highlight-orange-dark);
+/* the CTA at the end of the menu (on photos / dark): light blue on hover */
+.site-nav .cta--primary {
+  --semantic-primary-hover: var(--surface-primary-highlight-blue);
+  --semantic-primary-on-hover: var(--semantic-primary-on-default);
+  --semantic-primary-outlined: transparent;
 }
 
 .cta--secondary {
@@ -112,10 +109,10 @@
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 .menu-item--primary { color: var(--surface-primary-on-primary); }
-.menu-item--primary:hover { color: var(--surface-primary-highlight-orange); }
+.menu-item--primary:hover { color: var(--surface-primary-highlight-blue); }
 .menu-item--primary[aria-current="page"] {
-  color: var(--surface-primary-highlight-orange);
-  border-bottom-color: var(--surface-primary-highlight-orange);
+  color: var(--surface-primary-highlight-blue);
+  border-bottom-color: var(--surface-primary-highlight-blue);
 }
 .menu-item--secondary { color: var(--surface-secondary-on-secondary); }
 .menu-item--secondary:hover { color: var(--surface-primary-highlight-orange-dark); }
