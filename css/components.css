@@ -39,9 +39,9 @@
   padding: calc(var(--padding-2xs) - var(--stroke-sm)) calc(var(--padding-xs) - var(--stroke-sm));
   border: var(--stroke-sm) solid transparent;
   border-radius: var(--radius-round);
-  font-family: var(--font-family-secondary);
+  font-family: var(--font-family-primary);
   font-size: var(--font-body-xs);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   line-height: 1.125; /* 18px label → 34px total, as in Figma */
   white-space: nowrap;
   cursor: pointer;
@@ -103,7 +103,7 @@
   justify-content: center;
   border-bottom: var(--stroke-sm) solid transparent;
   font-size: var(--font-body-sm);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   line-height: normal;
   white-space: nowrap;
   transition: color var(--transition-fast), border-color var(--transition-fast);

@@ -47,11 +47,9 @@
   --brand-logo-blue: #044bab;
 
   /* ---- Typography ---- */
-  --font-family-primary: "Sansation", system-ui, sans-serif;  /* titles and key figures */
-  --font-family-secondary: "Figtree", system-ui, sans-serif;  /* everything else */
+  --font-family-primary: "Sansation", system-ui, sans-serif;
   --font-weight-regular: 400;
-  --font-weight-medium: 500;  /* menu, buttons */
-  --font-weight-bold: 600;    /* Figtree semi-bold; Sansation has no 600 and uses its 700 */
+  --font-weight-bold: 700;
 
   --font-heading-h2: 80px;
   --font-heading-h4: 48px;

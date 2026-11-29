@@ -197,7 +197,6 @@
   gap: 8px;
   padding: 4px 0;
   white-space: nowrap;
-  font-weight: var(--font-weight-medium);
   font-size: var(--font-body-xs);
   color: var(--surface-primary-on-primary);
   filter: drop-shadow(0 0 6px rgba(4, 33, 74, 0.45)); /* (text-shadow is used by the letter roll) */
