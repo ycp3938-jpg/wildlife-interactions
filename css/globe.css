@@ -1,6 +1,6 @@
 /* ==========================================================================
    3D map view (js/globe.js) — Figma reference 6002:2113
-   Light globe with thin borders, flag markers (count + stem + label) in orange,
+   Light globe with thin borders, flag markers (stem + label) in orange,
    and a Spyker-like « Liste ⟷ Carte 3D » switch at the bottom of the hero.
    ========================================================================== */
 
@@ -41,7 +41,7 @@
 .hero__globe.is-dragging .globe__canvas { cursor: grabbing; }
 .globe__markers { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 
-/* ---- flag: [count | name] on a stem, dot on the place ---- */
+/* ---- flag: [name] on a stem, dot on the place ---- */
 .globe-flag {
   position: absolute;
   top: 0;
@@ -65,20 +65,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px 4px 0;
+  padding: 4px 8px;
   background: var(--surface-secondary-high);
   box-shadow: 0 4px 16px rgba(4, 33, 74, 0.18);
   font-size: 13px;
   line-height: 1.2;
   white-space: nowrap;
   transition: background-color var(--transition-fast), color var(--transition-fast), translate 500ms var(--ease-out-expo);
-}
-.globe-flag__count {
-  padding: 0 6px 0 8px;
-  border-right: 2px solid var(--surface-primary-highlight-orange-dark);
-  color: var(--surface-primary-highlight-orange-dark);
-  font-weight: var(--font-weight-bold);
-  font-variant-numeric: tabular-nums;
 }
 .globe-flag__stem {
   width: 2px;
@@ -107,13 +100,6 @@
 .globe-flag[aria-expanded="true"] .globe-flag__label {
   background: var(--surface-primary-highlight-orange);
   translate: 0 -4px;
-}
-/* the number turns dark on the orange label (contrast) */
-.globe-flag:hover .globe-flag__count,
-.globe-flag:focus-visible .globe-flag__count,
-.globe-flag[aria-expanded="true"] .globe-flag__count {
-  border-color: currentColor;
-  color: var(--surface-secondary-on-secondary);
 }
 .globe-flag:hover .globe-flag__stem,
 .globe-flag:focus-visible .globe-flag__stem { scale: 1 1.12; }

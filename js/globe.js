@@ -63,9 +63,8 @@
     b.type = 'button';
     b.className = `globe-flag${p.side === 'left' ? ' globe-flag--left' : ''}`;
     b.style.setProperty('--stem', `${p.stem}px`);
-    const n = String(p.items.length).padStart(2, '0');
     b.setAttribute('aria-label', `${p.name} — ${p.items.length > 1 ? `${p.items.length} ${T('projects', 'projets')}` : p.items[0].name}`);
-    b.innerHTML = `<span class="globe-flag__label"><span class="globe-flag__count">${n}</span><span class="globe-flag__name">${esc(p.name)}</span></span><span class="globe-flag__stem"></span><span class="globe-flag__dot"></span>`;
+    b.innerHTML = `<span class="globe-flag__label"><span class="globe-flag__name">${esc(p.name)}</span></span><span class="globe-flag__stem"></span><span class="globe-flag__dot"></span>`;
     layer.appendChild(b);
     return { p, el: b };
   });
