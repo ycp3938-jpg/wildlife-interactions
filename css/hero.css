@@ -229,7 +229,7 @@
   translate: none;
   gap: 12px;
   padding: 4px 12px;
-  background: rgba(4, 20, 24, 0.35);
+  background: rgba(4, 33, 74, 0.7);
 }
 .view-toggle--inline .view-toggle__label { font-size: var(--font-label-md); }
 
@@ -237,6 +237,7 @@
 .hero[data-view="map"] .hero__layer--rail.is-current { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
 .hero[data-view="map"] .rail { opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 0s linear 400ms; }
 .hero[data-view="map"] .rail-info { z-index: 2; }
+.hero[data-view="map"] .rail-info__name { font-size: var(--font-heading-h5); } /* stays clear of the pale globe (contrast) */
 
 /* intro text fades away as the visitor starts scrolling (--intro-p: 0 → 1) */
 .hero-stage .hero__layer--intro .hero__center,

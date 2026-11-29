@@ -4,43 +4,45 @@
    ========================================================================== */
 
 :root {
-  /* ---- Surface / primary (dark ocean) ---- */
-  --surface-primary-lowest: #041418;
-  --surface-primary-medium: #081e26;
-  --surface-primary-high: #0d2933;
+  /* ---- Surface / primary (bright ocean blue, vivid orange — every text pair checked for WCAG AA) ---- */
+  --surface-primary-lowest: #04214a;
+  --surface-primary-medium: #072c60;
+  --surface-primary-high: #0a3977;
   --surface-primary-on-primary: #f9fdff;
   --surface-primary-on-primary-80: rgba(249, 253, 255, 0.8);
-  --surface-primary-highlight-blue: #bceafd;
-  --surface-primary-highlight-orange: #f4b89d;
-  --surface-primary-highlight-orange-dark: #ad623e;
+  --surface-primary-highlight-blue: #a8ecff;
+  --surface-primary-highlight-orange: #ff9f5a;
+  --surface-primary-highlight-orange-dark: #c24000;
+
+  --focus-ring: #1f8fff; /* ≥ 3:1 on the light and on the dark surfaces */
 
   /* ---- Surface / secondary (light) ---- */
   --surface-secondary-lowest: #ffffff; /* no longer used: backgrounds use surface-secondary-high (#f4fbfe) */
   --surface-secondary-medium: #f9fdff;
   --surface-secondary-high: #f4fbfe;
-  --surface-secondary-on-secondary: #041418;
-  --surface-secondary-on-secondary-80: rgba(4, 20, 24, 0.8);
-  --surface-secondary-on-secondary-50: rgba(4, 20, 24, 0.5);
-  --surface-transparent-orange-lowest: rgba(244, 184, 157, 0.1);
+  --surface-secondary-on-secondary: #04162f;
+  --surface-secondary-on-secondary-80: rgba(4, 22, 47, 0.8);
+  --surface-secondary-on-secondary-50: rgba(4, 22, 47, 0.5);
+  --surface-transparent-orange-lowest: rgba(255, 159, 90, 0.1);
 
   /* ---- Semantic / CTA ---- */
   --semantic-primary-default: #f9fdff;
-  --semantic-primary-on-default: #041418;
+  --semantic-primary-on-default: #04162f;
   --semantic-primary-outlined: #f9fdff;
-  --semantic-primary-hover: #bceafd;
-  --semantic-primary-on-hover: #041418;
-  --semantic-primary-active: #bceafd;
+  --semantic-primary-hover: #a8ecff;
+  --semantic-primary-on-hover: #04162f;
+  --semantic-primary-active: #a8ecff;
 
-  --semantic-secondary-default: #041418;
+  --semantic-secondary-default: #044bab;
   --semantic-secondary-on-default: #f9fdff;
-  --semantic-secondary-outlined: #041418;
+  --semantic-secondary-outlined: #044bab;
   --semantic-secondary-hover: #f9fdff;
-  --semantic-secondary-on-hover: #041418;
+  --semantic-secondary-on-hover: #04162f;
 
   /* ---- Semantic / tag ---- */
-  --semantic-tag-light: #ad623e;
+  --semantic-tag-light: #c24000;
   --semantic-tag-on-light: #f9fdff; /* Figma #ffffff — pure white replaced by #f9fdff site-wide */
-  --semantic-tag-black: #f4b89d;
+  --semantic-tag-black: #ff9f5a;
   --semantic-tag-on-black: #210902;
 
   /* ---- Brand (logo) ---- */

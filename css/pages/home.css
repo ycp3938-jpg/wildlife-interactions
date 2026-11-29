@@ -53,11 +53,11 @@
   inset: -20% -10%;
   background:
     repeating-linear-gradient(105deg,
-      rgba(188, 234, 253, 0) 0 6%,
-      rgba(188, 234, 253, 0.22) 8%,
-      rgba(188, 234, 253, 0) 11% 17%,
-      rgba(188, 234, 253, 0.12) 19%,
-      rgba(188, 234, 253, 0) 22% 30%);
+      rgba(127, 220, 255, 0) 0 6%,
+      rgba(127, 220, 255, 0.22) 8%,
+      rgba(127, 220, 255, 0) 11% 17%,
+      rgba(127, 220, 255, 0.12) 19%,
+      rgba(127, 220, 255, 0) 22% 30%);
   mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 85%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 85%);
   mix-blend-mode: screen;

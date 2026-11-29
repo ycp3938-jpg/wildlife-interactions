@@ -80,7 +80,7 @@
   transition: opacity var(--smart-animate);
 }
 .talent-cat__label {
-  font-size: var(--font-heading-h6);
+  font-size: max(19px, var(--font-heading-h6)); /* ≥ 19px bold = « large text » (contrast 3:1) */
   font-weight: var(--font-weight-bold);
   color: var(--surface-primary-highlight-orange);
   transition: opacity var(--smart-animate);
@@ -374,3 +374,6 @@
 @media (prefers-reduced-motion: reduce) {
   .h-stage.is-cards .talent-cats__more { animation: none; }
 }
+
+/* narrow screens: the labels sit over the palest part of the photo (contrast ≥ 3:1) */
+@media (max-width: 900px) { .page-hero__bg { opacity: 0.28; } }

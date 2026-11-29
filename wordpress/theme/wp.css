@@ -39,7 +39,7 @@ body.admin-bar .site-header { margin-top: var(--wp-admin--admin-bar--height, 32p
 
 /* Plain text pages (legal notice, blog …) */
 .wi-text-page { min-height: 70vh; background: #fff; color: #000; }
-.wi-text-page__head { position: relative; min-height: 120px; background: #041418; }
+.wi-text-page__head { position: relative; min-height: 120px; background: var(--surface-primary-lowest); }
 .wi-text-page__body { max-width: 760px; margin: 0 auto; padding: 64px 16px 96px; }
 .wi-text-page__title { margin: 0 0 24px; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; }
 .wi-text-page__title a { color: inherit; }

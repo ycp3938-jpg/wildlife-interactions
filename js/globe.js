@@ -102,15 +102,15 @@
     ctx.clearRect(0, 0, W, H);
     const [cx, cy] = projection.translate();
     // sphere (Figma: light grey globe)
-    ctx.beginPath(); path(sphere); ctx.fillStyle = '#d6dbde'; ctx.fill();
-    ctx.beginPath(); path(graticule); ctx.strokeStyle = 'rgba(4, 20, 24, 0.05)'; ctx.lineWidth = 0.6; ctx.stroke();
-    ctx.beginPath(); path(land); ctx.fillStyle = '#eef1f3'; ctx.fill();
-    ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(4, 20, 24, 0.14)'; ctx.lineWidth = 0.5; ctx.stroke();
+    ctx.beginPath(); path(sphere); ctx.fillStyle = '#8fd3f4'; ctx.fill();
+    ctx.beginPath(); path(graticule); ctx.strokeStyle = 'rgba(4, 33, 74, 0.05)'; ctx.lineWidth = 0.6; ctx.stroke();
+    ctx.beginPath(); path(land); ctx.fillStyle = '#f9fdff'; ctx.fill();
+    ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(4, 33, 74, 0.14)'; ctx.lineWidth = 0.5; ctx.stroke();
     // soft light from the top left → feels like a sphere
     const g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.45, R * 0.1, cx, cy, R);
     g.addColorStop(0, 'rgba(255,255,255,0.35)');
     g.addColorStop(0.6, 'rgba(255,255,255,0)');
-    g.addColorStop(1, 'rgba(4,20,24,0.18)');
+    g.addColorStop(1, 'rgba(4,33,74,0.18)');
     ctx.beginPath(); path(sphere); ctx.fillStyle = g; ctx.fill();
     ctx.beginPath(); path(sphere); ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1; ctx.stroke();
     // flags
