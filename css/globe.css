@@ -26,10 +26,10 @@
   scale: 1;
   transition: opacity 900ms ease 120ms, scale 1300ms var(--ease-out-expo) 120ms, visibility 0s;
 }
-/* map view: plain background, no photo */
-/* map view: plain dark background (no photo) */
+/* map view: moving water instead of the photo (js/globe.js; plain navy without WebGL) */
 .hero__bgs { transition: opacity 600ms ease; }
 .hero[data-view="map"][data-state="list"] .hero__bgs { opacity: 0; }
+.globe__water { position: absolute; max-width: none; pointer-events: none; }
 .globe__canvas {
   position: absolute;
   inset: 0;
