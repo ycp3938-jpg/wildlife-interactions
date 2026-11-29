@@ -140,6 +140,11 @@
   gap: var(--gap-md);
 }
 .partners img { flex: none; height: auto; }
+/* Home: single-colour logos (transparent background) tinted with --surface-primary-highlight-orange
+   (#ff9f5a). Done here rather than in the files so images uploaded in WordPress follow too. */
+.hero__partners img {
+  filter: brightness(0) saturate(100%) invert(63%) sepia(57%) saturate(1929%) hue-rotate(327deg) brightness(123%) contrast(105%);
+}
 
 /* --------------------------------------------------------------------------
    menu  (Figma: Main › menu) — site header over the hero
