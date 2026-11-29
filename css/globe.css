@@ -32,19 +32,13 @@
 .globe__sea {
   position: absolute;
   inset: -4%; /* its edges never show during the scale-in */
-  isolation: isolate;
-  background: linear-gradient(to right, #05192f, #092541 45%, #0b2a4d);
+  background: #071e36;
   pointer-events: none;
 }
 .globe__sea::before,
 .globe__sea::after { content: ""; position: absolute; inset: 0; }
-/* the photo, graded: in greys with more contrast, then "dodged" onto the navy, so the water
-   is deep navy and the crests go blue, then white (it is only fetched when the map opens) */
-.hero[data-view="map"] .globe__sea::before {
-  background: url("../assets/img/map-sea-6.jpg") center 62% / cover no-repeat;
-  filter: grayscale(1) brightness(1.07) contrast(3.1);
-  mix-blend-mode: color-dodge;
-}
+/* the photo (only fetched when the map opens) */
+.hero[data-view="map"] .globe__sea::before { background: url("../assets/img/map-sea-7.jpg") center 45% / cover no-repeat; }
 /* veils under the menu (top) and the switch (bottom right) keep their text readable */
 .globe__sea::after {
   background:
