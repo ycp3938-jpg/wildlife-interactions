@@ -71,12 +71,12 @@ function wi_strings() {
 		// lists, globe, FAQ
 		'listTitle'      => 'Missions et programmes éducatifs',
 		'more'           => 'En savoir plus',
+		'clickMore'      => 'Cliquer pour en savoir plus',
 		'faqTitle'       => 'Questions fréquentes',
 		'partners'       => 'Partenaires',
 		'view'           => 'Affichage',
 		'list'           => 'Liste',
 		'map'            => 'Carte 3D',
-		'toggleView'     => 'Basculer entre la liste et la carte 3D',
 		'globeLabel'     => 'Carte 3D interactive : glisser pour faire tourner le globe, flèches du clavier pour le faire pivoter',
 		'globeHint'      => 'Glisser pour faire tourner',
 		'projects'       => 'projets',

@@ -227,17 +227,20 @@
 .view-toggle.view-toggle--inline {
   position: static;
   translate: none;
-  gap: 12px;
-  padding: 4px 12px;
-  background: rgba(4, 33, 74, 0.7);
+  gap: 18px;
+  padding: 4px 14px 4px 12px;
+  background: rgba(4, 33, 74, 0.28);
 }
 .view-toggle--inline .view-toggle__label { font-size: var(--font-label-md); }
 
-/* map view: the globe replaces the row; name and switch stay */
-.hero[data-view="map"] .hero__layer--rail.is-current { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+/* map view: the globe replaces the row and the titles; only the switch stays */
+/* (the layer covers the whole hero: it must let clicks and drags through to the globe) */
+.hero[data-view="map"] .hero__layer--rail.is-current { opacity: 1; visibility: visible; transform: none; pointer-events: none; }
+.hero[data-view="map"] .rail-info__toggle { pointer-events: auto; }
 .hero[data-view="map"] .rail { opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 0s linear 400ms; }
 .hero[data-view="map"] .rail-info { z-index: 2; }
-.hero[data-view="map"] .rail-info__name { font-size: var(--font-heading-h5); } /* stays clear of the pale globe (contrast) */
+.hero[data-view="map"] .rail-info__kind,
+.hero[data-view="map"] .rail-info__name { visibility: hidden; }
 
 /* intro text fades away as the visitor starts scrolling (--intro-p: 0 → 1) */
 .hero-stage .hero__layer--intro .hero__center,
@@ -263,7 +266,6 @@
 .hero__layer--intro,
 .hero__layer--faq,
 .rail-info__row,
-.rail-info__name,
 .page-hero__content { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 0, 0, 0.35); }
 
 /* Missions / Éducation pages: the active name, large, in the bottom-right corner
@@ -276,17 +278,23 @@
   translate: none;
 }
 .rail-info__name { margin: 0; text-align: right; line-height: 1; }
-/* Home: « Mission » / « Éducation », in orange above the name. The navy ground keeps the
-   orange at ≥ 4.5:1 whatever the photo behind. */
+/* Home: « MISSIONS » / « ÉDUCATION », small and white, lined up with the left edge of the
+   name (js/activities.js measures it, because long names wrap on phones) */
 .rail-info__kind {
+  align-self: flex-start;
   margin: 0;
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(4, 33, 74, 0.85);
   font-size: var(--font-body-sm);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
-  color: var(--surface-primary-highlight-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rail-info__name { color: var(--surface-primary-highlight-orange); }
+/* no veil over the photo: a dense navy halo keeps the text readable on pale photos */
+.rail-info__kind,
+.rail-info__name {
+  text-shadow: 0 0 1px rgba(4, 33, 74, 0.9), 0 0 5px rgba(4, 33, 74, 0.75),
+    0 0 14px rgba(4, 33, 74, 0.6), 0 0 32px rgba(4, 33, 74, 0.5);
 }
 .rail-info--corner.is-changing .rail-info__kind,
 .rail-info--corner.is-changing .rail-info__name { animation: rail-info-in 600ms var(--ease-out-expo); }
@@ -299,3 +307,49 @@
 .hero:has(.hero__layer--rail)[data-state="list"]:not([data-view="map"]) { cursor: pointer; }
 .hero:has(.hero__layer--rail) .site-header,
 .hero:has(.hero__layer--rail) .view-toggle { cursor: auto; }
+
+/* the mouse becomes the whale tail of the logo, with a hint, wherever a click opens an item
+   (js/activities.js — mouse only, not over the menu, the switch or the 3D map) */
+.hero.is-whale,
+.hero.is-whale .rail__card { cursor: none !important; }
+.whale-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.whale-cursor.is-on { opacity: 1; }
+.whale-cursor__tail {
+  position: absolute;
+  top: -24px;
+  left: -26px;
+  width: 52px;
+  max-width: none;
+  height: 46px;
+  overflow: visible;
+  fill: var(--surface-primary-on-primary);
+  stroke: #04214a;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 6px rgba(4, 33, 74, 0.45));
+  transform-origin: 50% 100%;
+  animation: whale-sway 2.6s ease-in-out infinite alternate;
+}
+@keyframes whale-sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+.whale-cursor__text {
+  position: absolute;
+  top: -15px;
+  left: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-round);
+  background: rgba(4, 33, 74, 0.8);
+  font-size: var(--font-label-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--surface-primary-on-primary);
+}
+.whale-cursor.is-flipped .whale-cursor__text { right: 36px; left: auto; }
+@media (prefers-reduced-motion: reduce) { .whale-cursor__tail { animation: none; } }

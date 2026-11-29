@@ -127,7 +127,19 @@
     info.classList.add('is-changing');
     if (infoTag) infoTag.textContent = CATS[z.category]?.label || '';
     infoTitle.textContent = z.name;
+    alignTag();
   };
+  // the small type label starts where the name starts (names are right-aligned and may wrap)
+  const alignTag = () => {
+    if (!infoTag || !infoTitle) return;
+    infoTag.style.marginLeft = '';
+    const r = document.createRange();
+    r.selectNodeContents(infoTitle);
+    const gap = r.getBoundingClientRect().left - infoTag.getBoundingClientRect().left;
+    if (gap > 0) infoTag.style.marginLeft = `${gap}px`;
+  };
+  window.addEventListener('resize', alignTag);
+  document.fonts?.ready.then(alignTag);
   infoMore?.addEventListener('click', () => openDetail(activeSlug, infoMore));
 
   const setActiveZone = (slug) => {
@@ -165,6 +177,34 @@
       if (e.target.closest('a, button, input, [data-site-header], .view-toggle, .hero__globe')) return;
       openDetail(activeSlug);
     });
+
+    // Mouse: over the photo or the cards, the pointer becomes the whale tail of the logo
+    // with a hint (the same places where a click opens an item)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const whale = document.createElement('div');
+      whale.className = 'whale-cursor';
+      whale.setAttribute('aria-hidden', 'true');
+      whale.innerHTML = `
+        <svg class="whale-cursor__tail" viewBox="19 23 26 22"><path d="M20.69 25.01C21.68 26.01 22.81 26.51 24.10 26.70C25.14 26.85 26.17 26.84 27.21 26.84C28.14 26.85 29.04 26.98 29.94 27.18C30.63 27.33 31.15 28.00 31.74 28.04C32.32 28.07 32.83 27.35 33.52 27.18C34.84 26.86 36.16 26.85 37.50 26.85C39.45 26.84 41.33 26.58 42.87 24.97C43.05 26.70 42.30 27.83 41.13 28.74C39.72 29.84 38.04 30.34 36.40 30.92C34.29 31.66 33.94 31.53 34.18 33.68C34.60 37.80 36.40 41.20 39.80 43.40C34.60 44.60 28.60 44.60 23.40 43.40C26.60 41.30 28.50 38.00 29.07 33.93C29.28 31.64 28.93 31.53 26.62 30.75C25.05 30.22 23.49 29.66 22.19 28.58C21.11 27.68 20.46 26.59 20.69 25.01Z"/></svg>
+        <span class="whale-cursor__text">${esc(T('clickMore', 'Cliquer pour en savoir plus'))}</span>`;
+      document.body.appendChild(whale);
+      let mouse = null;
+      const paint = () => {
+        const el = mouse && document.elementFromPoint(mouse.x, mouse.y);
+        const on = !!el && hero.contains(el) && hero.dataset.state === 'list' && hero.dataset.view !== 'map'
+          && !!(el.closest('.rail__card') || !el.closest('a, button, input, [data-site-header], .view-toggle, .hero__globe'));
+        whale.classList.toggle('is-on', on);
+        hero.classList.toggle('is-whale', on);
+        if (!mouse) return;
+        whale.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
+        whale.classList.toggle('is-flipped', mouse.x > window.innerWidth - 260);
+      };
+      window.addEventListener('pointermove', (e) => { mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; paint(); }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { mouse = null; paint(); });
+      window.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+      document.addEventListener('wi:hero-state', paint);
+      document.addEventListener('click', () => requestAnimationFrame(paint)); // a detail page opens over the hero
+    }
   }
 
   /* ---------------------------------------------------------------------

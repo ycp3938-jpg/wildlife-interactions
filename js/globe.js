@@ -38,7 +38,6 @@
   toggle.setAttribute('aria-label', T('view', 'Affichage'));
   toggle.innerHTML = `
     <button class="view-toggle__label" type="button" data-view="list" aria-pressed="true">${esc(T('list', 'Liste'))}</button>
-    <button class="view-toggle__switch" type="button" aria-label="${esc(T('toggleView', 'Basculer entre la liste et la carte 3D'))}"><span class="view-toggle__knob"></span></button>
     <button class="view-toggle__label" type="button" data-view="map" aria-pressed="false">${esc(T('map', 'Carte 3D'))}</button>`;
   const wrap = document.createElement('div');
   wrap.className = 'hero__globe';
@@ -140,7 +139,7 @@
     if (!dragging && (Math.abs(vel[0]) > 0.01 || Math.abs(vel[1]) > 0.01)) {
       rot[0] += vel[0]; rot[1] = Math.max(-80, Math.min(80, rot[1] + vel[1]));
       vel = [vel[0] * 0.93, vel[1] * 0.93]; moving = true;
-    } else if (!dragging && !reduce && !openMarker && !wrap.matches(':hover') && t - idleSince > 2500) {
+    } else if (!dragging && !reduce && !openMarker && !wrap.matches(':hover') && !document.documentElement.classList.contains('has-detail-open') && t - idleSince > 2500) {
       rot[0] += 0.06; moving = true;                        // slow drift when nobody touches it
     }
     if (moving || dragging) draw();
@@ -218,7 +217,7 @@
   toggle.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    setView(b.dataset.view || (hero.dataset.view === 'map' ? 'list' : 'map'));
+    setView(b.dataset.view);
   });
   document.addEventListener('wi:hero-state', () => { closeChooser(); if (shown()) { resize(); start(); } });
   window.addEventListener('resize', () => { if (shown()) resize(); });
