@@ -57,14 +57,17 @@
   border-color: var(--semantic-primary-outlined);
   color: var(--semantic-primary-outlined);
 }
-.cta--primary:hover,
 .cta--primary-outline:hover {
+  background: var(--semantic-primary-default);
+  color: var(--semantic-primary-on-default);
+}
+.cta--primary:hover {
   background: var(--semantic-primary-hover);
-  border-color: var(--semantic-primary-outlined); /* keeps the blue button visible on the navy */
+  border-color: var(--semantic-primary-outlined);
   color: var(--semantic-primary-on-hover);
 }
 
-/* the CTA at the end of the menu (also in the detail panel): orange instead of blue */
+/* the CTA at the end of the menu (also in the detail panel): orange instead of black / white */
 .site-nav .cta,
 .detail__menu .cta {
   --semantic-primary-hover: var(--surface-primary-highlight-orange);

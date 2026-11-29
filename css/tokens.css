@@ -27,15 +27,15 @@
 
   /* ---- Semantic / CTA ---- */
   --semantic-primary-default: #f9fdff;
-  --semantic-primary-on-default: #04162f;
+  --semantic-primary-on-default: #041418;
   --semantic-primary-outlined: #f9fdff;
-  --semantic-primary-hover: #044bab;
+  --semantic-primary-hover: transparent;
   --semantic-primary-on-hover: #f9fdff;
   --semantic-primary-active: #a8ecff;
 
-  --semantic-secondary-default: #044bab;
+  --semantic-secondary-default: #041418;
   --semantic-secondary-on-default: #f9fdff;
-  --semantic-secondary-outlined: #044bab;
+  --semantic-secondary-outlined: #041418;
 
   /* ---- Semantic / tag ---- */
   --semantic-tag-light: #c24000;
