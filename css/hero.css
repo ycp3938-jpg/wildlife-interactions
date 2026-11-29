@@ -290,11 +290,10 @@
   letter-spacing: 0.04em;
 }
 .rail-info__name { color: var(--surface-primary-highlight-orange); }
-/* no veil over the photo: a dense navy halo keeps the text readable on pale photos */
+/* no outline: only a wide, soft shadow that detaches the text from pale photos */
 .rail-info__kind,
 .rail-info__name {
-  text-shadow: 0 0 1px rgba(4, 33, 74, 0.9), 0 0 5px rgba(4, 33, 74, 0.75),
-    0 0 14px rgba(4, 33, 74, 0.6), 0 0 32px rgba(4, 33, 74, 0.5);
+  text-shadow: 0 2px 28px rgba(4, 33, 74, 0.45);
 }
 .rail-info--corner.is-changing .rail-info__kind,
 .rail-info--corner.is-changing .rail-info__name { animation: rail-info-in 600ms var(--ease-out-expo); }
@@ -331,25 +330,21 @@
   height: 46px;
   overflow: visible;
   fill: var(--surface-primary-on-primary);
-  stroke: #04214a;
-  stroke-width: 0.7;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 2px 6px rgba(4, 33, 74, 0.45));
+  filter: drop-shadow(0 2px 10px rgba(4, 33, 74, 0.4));
   transform-origin: 50% 100%;
   animation: whale-sway 2.6s ease-in-out infinite alternate;
 }
 @keyframes whale-sway { from { rotate: -6deg; } to { rotate: 6deg; } }
 .whale-cursor__text {
   position: absolute;
-  top: -15px;
+  top: -9px;
   left: 36px;
-  padding: 6px 12px;
-  border-radius: var(--radius-round);
-  background: rgba(4, 33, 74, 0.8);
   font-size: var(--font-label-sm);
   line-height: 1.2;
+  font-weight: var(--font-weight-bold);
   white-space: nowrap;
   color: var(--surface-primary-on-primary);
+  text-shadow: 0 1px 10px rgba(4, 33, 74, 0.6);
 }
 .whale-cursor.is-flipped .whale-cursor__text { right: 36px; left: auto; }
 @media (prefers-reduced-motion: reduce) { .whale-cursor__tail { animation: none; } }
