@@ -183,7 +183,7 @@
   translate: -50% 0;
   padding: 8px 18px;
   border-radius: var(--radius-round);
-  background: rgba(249, 253, 255, 0.85); /* pale, so the CTA blue reads on photos and on the navy water */
+  background: rgba(4, 33, 74, 0.28);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--surface-primary-on-primary);
@@ -198,17 +198,18 @@
   padding: 4px 0;
   white-space: nowrap;
   font-size: var(--font-body-xs);
-  color: var(--surface-secondary-on-secondary);
+  color: var(--surface-primary-on-primary);
+  filter: drop-shadow(0 0 6px rgba(4, 33, 74, 0.45)); /* (text-shadow is used by the letter roll) */
   transition: color var(--transition-fast);
 }
-/* the current view: CTA blue, with a small blue dot */
-.view-toggle__label[aria-pressed="true"] { color: var(--semantic-secondary-default); }
+/* the current view: orange, with a small orange dot */
+.view-toggle__label[aria-pressed="true"] { color: var(--surface-primary-highlight-orange); }
 .view-toggle__label::before {
   content: "";
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--semantic-secondary-default);
+  background: var(--surface-primary-highlight-orange);
   scale: 0;
   transition: scale 400ms var(--ease-out-expo);
 }
