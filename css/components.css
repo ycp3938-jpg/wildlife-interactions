@@ -64,6 +64,16 @@
   color: var(--semantic-primary-on-hover);
 }
 
+/* the CTA at the end of the menu (also in the detail panel): orange instead of blue */
+.site-nav .cta,
+.detail__menu .cta {
+  --semantic-primary-hover: var(--surface-primary-highlight-orange);
+  --semantic-primary-on-hover: var(--surface-secondary-on-secondary);
+  --semantic-primary-outlined: var(--surface-primary-highlight-orange);
+  --semantic-secondary-default: var(--surface-primary-highlight-orange-dark);
+  --semantic-secondary-outlined: var(--surface-primary-highlight-orange-dark);
+}
+
 .cta--secondary {
   background: var(--semantic-secondary-default);
   color: var(--semantic-secondary-on-default);
@@ -99,10 +109,10 @@
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 .menu-item--primary { color: var(--surface-primary-on-primary); }
-.menu-item--primary:hover { color: var(--surface-primary-highlight-blue); }
+.menu-item--primary:hover { color: var(--surface-primary-highlight-orange); }
 .menu-item--primary[aria-current="page"] {
-  color: var(--surface-primary-highlight-blue);
-  border-bottom-color: var(--surface-primary-highlight-blue);
+  color: var(--surface-primary-highlight-orange);
+  border-bottom-color: var(--surface-primary-highlight-orange);
 }
 .menu-item--secondary { color: var(--surface-secondary-on-secondary); }
 .menu-item--secondary:hover { color: var(--surface-primary-highlight-orange-dark); }
