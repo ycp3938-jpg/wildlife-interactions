@@ -42,7 +42,7 @@
   const wrap = document.createElement('div');
   wrap.className = 'hero__globe';
   wrap.innerHTML = `
-    <canvas class="globe__water" aria-hidden="true"></canvas>
+    <div class="globe__sea" aria-hidden="true"></div>
     <canvas class="globe__canvas" tabindex="0" aria-label="${esc(T('globeLabel', 'Carte 3D interactive : glisser pour faire tourner le globe, flèches du clavier pour le faire pivoter'))}"></canvas>
     <div class="globe__markers"></div>
     <div class="globe__chooser" hidden></div>
@@ -92,7 +92,6 @@
     const top = 120; const bottom = 96;
     R = Math.max(80, Math.min(W * 0.36, (H - top - bottom) / 2));
     projection.scale(R).translate([W / 2, top + (H - top - bottom) / 2]);
-    water?.resize();
     draw();
   };
 
@@ -102,6 +101,11 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const [cx, cy] = projection.translate();
+    // soft shadow of the globe on the sea
+    const sx = cx + R * 0.05; const sy = cy + R * 0.1;
+    const sg = ctx.createRadialGradient(sx, sy, R * 0.85, sx, sy, R * 1.25);
+    sg.addColorStop(0, 'rgba(2,14,34,0.6)'); sg.addColorStop(1, 'rgba(2,14,34,0)');
+    ctx.fillStyle = sg; ctx.fillRect(sx - R * 1.3, sy - R * 1.3, R * 2.6, R * 2.6);
     // sphere (Figma: light grey globe)
     ctx.beginPath(); path(sphere); ctx.fillStyle = '#8fd3f4'; ctx.fill();
     ctx.beginPath(); path(graticule); ctx.strokeStyle = 'rgba(4, 33, 74, 0.05)'; ctx.lineWidth = 0.6; ctx.stroke();
@@ -129,121 +133,6 @@
     if (openMarker) placeChooser(openMarker);
   };
 
-  /* ---------- water behind the globe: photo of the sea set in motion (WebGL: swell, current, twinkling glints) ----------
-     Without WebGL the plain navy background stays; with prefers-reduced-motion it is a still image.
-     Glints fade out under the menu and the switch so their text stays readable. */
-  const water = (() => {
-    const cv = wrap.querySelector('.globe__water');
-    const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
-    if (!gl) { cv.remove(); return null; }
-    const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    const FS = `
-precision highp float;
-uniform vec2 size; uniform float ratio, t, ready; uniform vec3 globe; uniform vec2 pad; uniform sampler2D img;
-const vec2 P = vec2(843., 1499.);                                            // photo size
-float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float noise(vec2 p){
-  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
-}
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 3; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
-// The photo is portrait: it is laid twice side by side (the right one mirrored and shifted);
-// the join is irregular and falls behind the globe.
-vec3 photo(vec2 q){
-  float k = max(size.x / 1440., size.y / 1180.);
-  vec2 a = q / k;
-  float m = smoothstep(-.5, .5, (q.x - size.x * .5) / (180. * k) + (noise(a * .02) - .5) * .5);
-  vec3 l = texture2D(img, (a + vec2(0., 20.)) / P).rgb;
-  vec3 r = texture2D(img, (vec2((size.x - q.x) / k, a.y + 170.)) / P).rgb;
-  return mix(l, r, m);
-}
-void main(){
-  vec2 px = vec2(gl_FragCoord.x, size.y * ratio - gl_FragCoord.y) / ratio;   // CSS pixels, y down
-  // swell: the whole surface bends slowly, wider near the bottom (closer to us)
-  float near = .6 + .9 * px.y / size.y;
-  vec2 w = vec2(fbm(px * vec2(.006, .012) / near + vec2(t * .10, t * .16)), fbm(px * vec2(.005, .011) / near + vec2(-t * .08, t * .20) + 9.)) - .5;
-  vec2 f = vec2(fbm(px * .03 + vec2(t * .35, -t * .2)), fbm(px * .03 + vec2(-t * .3, t * .25) + 21.)) - .5;
-  vec2 q = px + w * vec2(26., 34.) * near + f * vec2(3., 4.);
-  // current: two drifting copies, each faded out before it is stretched too far
-  vec2 flow = vec2(-15., 9.) * near;
-  float ph = t * .11 + noise(px * .004) * .9;
-  float p0 = fract(ph), p1 = fract(ph + .5);
-  vec3 c0 = photo(q + flow * (p0 - .5) * 3.2);
-  vec3 c1 = photo(q + flow * (p1 - .5) * 3.2 + vec2(3., 2.));
-  vec3 col = mix(c0, c1, smoothstep(.2, .8, abs(p0 * 2. - 1.)));
-  // glints: each small area lights up and fades at its own pace
-  float lum = dot(col, vec3(.3, .55, .15));
-  float hi = smoothstep(.34, .72, lum);
-  float tw = noise(px * .11 + vec2(t * .9, -t * .7)) * .6 + noise(px * .045 + vec2(-t * .5, t * .6) + 50.) * .4;
-  tw = smoothstep(.28, .68, tw);
-  vec3 dim = lum * vec3(.10, .27, .58);                                       // an unlit glint is blue water, not grey
-  col = mix(col, mix(dim, col * 1.5 + .06, tw), hi);
-  col = mix(vec3(.016, .129, .29), col + vec3(.004, .022, .055), ready);     // navy until the photo is there
-  // keep the menu (top) and the switch (bottom right) calm
-  vec2 s = px - pad;
-  vec2 box = size - 2. * pad;
-  float calm = smoothstep(70., 190., s.y) * smoothstep(60., 220., length((s - vec2(box.x - 120., box.y - 80.)) * vec2(.75, 1.2)));
-  float L = dot(col, vec3(.3, .55, .15));
-  vec3 soft = mix(col, vec3(.035, .135, .31), smoothstep(.10, .24, L));       // no glints there, plain blue
-  col = mix(soft, col, calm);
-  // soft shadow of the globe on the water
-  float d = length(px - globe.xy - vec2(globe.z * .06, globe.z * .12)) / globe.z;
-  col *= mix(.5, 1., smoothstep(.85, 1.3, d));
-  gl_FragColor = vec4(col, 1.);
-}`;
-    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('water', gl.getProgramInfoLog(prog)); cv.remove(); return null; }
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a');
-    gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
-    const u = (n) => gl.getUniformLocation(prog, n);
-    const U = { size: u('size'), ratio: u('ratio'), t: u('t'), globe: u('globe'), pad: u('pad'), ready: u('ready') };
-    let lastT = -1e9;
-    let asked = false;
-    const load = () => { // the photo is only fetched the first time the map opens
-      if (asked) return;
-      asked = true;
-      const im = new Image();
-      im.onload = () => {
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]
-          .forEach(([k2, v]) => gl.texParameteri(gl.TEXTURE_2D, k2, v));
-        gl.uniform1f(U.ready, 1);
-        lastT = -1e9; api.draw(performance.now());
-      };
-      im.src = `${window.WI_THEME_URL || ''}assets/img/map-water.jpg`;
-    };
-    cv.addEventListener('webglcontextlost', () => { cv.style.display = 'none'; });
-    const api = {
-      // PAD: a little larger than the hero, so its edges never show during the scale-in
-      resize() {
-        const px = Math.round(W * 0.05); const py = Math.round(H * 0.05);
-        const w = W + 2 * px; const h = H + 2 * py;
-        const ratio = Math.min(window.devicePixelRatio || 1, 1.25) * Math.min(1, 1600 / w); // enough detail, light on the GPU
-        cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio);
-        Object.assign(cv.style, { left: `${-px}px`, top: `${-py}px`, width: `${w}px`, height: `${h}px` });
-        gl.viewport(0, 0, cv.width, cv.height);
-        const [cx, cy] = projection.translate();
-        gl.uniform2f(U.size, w, h); gl.uniform1f(U.ratio, ratio); gl.uniform2f(U.pad, px, py); gl.uniform3f(U.globe, cx + px, cy + py, R);
-        lastT = -1e9;
-        load();
-        api.draw(performance.now());
-      },
-      draw(now) {
-        if (now - lastT < 32) return; // ~30 images per second is plenty for slow water
-        lastT = now;
-        gl.uniform1f(U.t, 40 + (reduce ? 0 : (now / 1000) * 0.8));
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      },
-    };
-    return api;
-  })();
-
   /* ---------- interaction: drag with inertia, idle drift, keys ---------- */
   let dragging = false; let last = null; let vel = [0, 0]; let idleSince = performance.now(); let raf = 0;
   const shown = () => hero.dataset.view === 'map' && hero.dataset.state === 'list';
@@ -260,7 +149,6 @@ void main(){
       rot[0] += 0.06; moving = true;                        // slow drift when nobody touches it
     }
     if (moving || dragging) draw();
-    if (!reduce && !document.documentElement.classList.contains('has-detail-open')) water?.draw(t);
     raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
