@@ -46,6 +46,7 @@ $id = get_queried_object_id();
 				<h2 class="visually-hidden"><?php echo esc_html( wi_t( 'listTitle' ) ); ?></h2>
 				<ul class="rail" data-rail data-mode="hover"></ul>
 				<div class="rail-info rail-info--corner" data-rail-info aria-live="polite">
+					<p class="rail-info__kind" data-rail-tag></p>
 					<p class="rail-info__name t-heading-h2-bold t-uppercase" data-rail-title></p>
 					<div class="rail-info__toggle" data-view-toggle-slot></div>
 				</div>

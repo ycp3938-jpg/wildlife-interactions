@@ -276,6 +276,19 @@
   translate: none;
 }
 .rail-info__name { margin: 0; text-align: right; line-height: 1; }
+/* Home: « Mission » / « Éducation », in orange above the name. The navy ground keeps the
+   orange at ≥ 4.5:1 whatever the photo behind. */
+.rail-info__kind {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(4, 33, 74, 0.85);
+  font-size: var(--font-body-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--surface-primary-highlight-orange);
+}
+.rail-info--corner.is-changing .rail-info__kind,
 .rail-info--corner.is-changing .rail-info__name { animation: rail-info-in 600ms var(--ease-out-expo); }
 .rail-info--corner .view-toggle--inline { margin-right: -12px; }
 @media (max-width: 640px) {
