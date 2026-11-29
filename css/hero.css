@@ -283,7 +283,7 @@
 .rail-info__kind {
   align-self: flex-start;
   margin: 0;
-  font-size: var(--font-body-md);
+  font-size: 12px;
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   text-transform: uppercase;
