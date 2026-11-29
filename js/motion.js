@@ -40,7 +40,7 @@
   ].join(',');
   const DOWN = '.site-header > .logo, .site-header__toggle, .site-nav__list > li, .site-nav > .cta';
   const IMG = '.media__img, .magazine__cover img, .detail__image';
-  const ROLL = '.cta, .menu-item';
+  const ROLL = '.cta, .menu-item, .view-toggle__label';
 
   const splitWords = (el) => {
     let i = 0;

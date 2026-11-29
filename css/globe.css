@@ -199,9 +199,11 @@
   white-space: nowrap;
   font-size: var(--font-body-xs);
   color: var(--surface-primary-on-primary);
-  text-shadow: 0 0 2px rgba(4, 33, 74, 0.8), 0 0 8px rgba(4, 33, 74, 0.6);
+  filter: drop-shadow(0 0 6px rgba(4, 33, 74, 0.45)); /* (text-shadow is used by the letter roll) */
+  transition: color var(--transition-fast);
 }
-/* a small orange dot marks the current view */
+/* the current view: orange, with a small orange dot */
+.view-toggle__label[aria-pressed="true"] { color: var(--surface-primary-highlight-orange); }
 .view-toggle__label::before {
   content: "";
   width: 8px;
@@ -212,7 +214,12 @@
   transition: scale 400ms var(--ease-out-expo);
 }
 .view-toggle__label[aria-pressed="true"]::before { scale: 1; }
-.view-toggle__label[aria-pressed="false"]:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* hover: same as the menu — letters roll (css/motion.css) and the underline grows */
+.view-toggle__label .roll {
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 500ms var(--ease-out-expo);
+}
+.view-toggle__label:is(:hover, :focus-visible) .roll { background-position: left bottom; background-size: 100% 1px; }
 .view-toggle__label:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 
 /* mobile: list only (no 3D map) */
