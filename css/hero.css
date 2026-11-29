@@ -278,23 +278,25 @@
   translate: none;
 }
 .rail-info__name { margin: 0; text-align: right; line-height: 1; }
-/* Home: « MISSIONS » / « ÉDUCATION », small and white, lined up with the left edge of the
+/* Home: « MISSIONS » / « ÉDUCATION », small and light blue, lined up with the left edge of the
    name (js/activities.js measures it, because long names wrap on phones) */
 .rail-info__kind {
   align-self: flex-start;
   margin: 0;
-  font-size: var(--font-body-sm);
+  font-size: var(--font-body-md);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  color: var(--surface-primary-highlight-cyan);
 }
-.rail-info__name { color: var(--surface-primary-highlight-orange); }
+.rail-info__name { color: var(--surface-primary-on-primary); }
 /* no outline: only a wide, soft shadow that detaches the text from pale photos */
 .rail-info__kind,
 .rail-info__name {
   text-shadow: 0 2px 28px rgba(4, 33, 74, 0.45);
 }
+.rail-info__kind { text-shadow: 0 0 16px rgba(4, 33, 74, 0.75), 0 0 40px rgba(4, 33, 74, 0.75); } /* light blue needs more */
 .rail-info--corner.is-changing .rail-info__kind,
 .rail-info--corner.is-changing .rail-info__name { animation: rail-info-in 600ms var(--ease-out-expo); }
 .rail-info--corner .view-toggle--inline { margin-right: -12px; }
